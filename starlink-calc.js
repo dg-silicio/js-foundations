@@ -9,7 +9,7 @@ if (hasHardwareDiscount) {
 
 const totalCost = baseAntennaPrice + monthlyPlanPrice * months;
 console.log(
-  `baseantenna: $${baseAntennaPrice} | plan: $${monthlyPlanPrice} (${months}m) | total: $${totalCost}`,
+  `baseantenna: ${baseAntennaPrice} | plan: ${monthlyPlanPrice} (${months}m) | total: ${totalCost}`,
 );
 
 if (totalCost > 3500) {
