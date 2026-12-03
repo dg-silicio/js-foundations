@@ -1,9 +1,11 @@
 const userName = "lenovo ryzen 7";
 let currentBalance = 100;
+let pixHistory = [];
 
 function sendPix(pixAmount) {
   if (currentBalance >= pixAmount) {
     currentBalance = currentBalance - pixAmount;
+    pixHistory.push(pixAmount);
     console.log(
       `pix sent: ${pixAmount} | remaining balance: $${currentBalance}`,
     );
@@ -23,3 +25,7 @@ sendPix(35);
 sendPix(50);
 receivePix(100);
 sendPix(50);
+
+for (let i = 0; i < pixHistory.length; i++) {
+  console.log("pix envied: R$ " + pixHistory[i]);
+}
