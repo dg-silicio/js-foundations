@@ -1,9 +1,12 @@
 const chars = "abcdefghijklmnopqrstuvwxyz0123456789";
-let passWord = "";
+function generatedPassword(length) {
+  let passWord = "";
+  for (let i = 0; i < length; i++) {
+    const randomIndex = Math.floor(Math.random() * chars.length);
+    passWord += chars[randomIndex];
+  }
 
-for (let i = 0; i < 12; i++) {
-  const randomIndex = Math.floor(Math.random() * chars.length);
-  passWord += chars[randomIndex];
+  console.log("generated passWord:", passWord);
 }
-
-console.log("generated passWord:", passWord);
+generatedPassword(6);
+generatedPassword(16);
