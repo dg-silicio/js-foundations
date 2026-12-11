@@ -1,6 +1,11 @@
-const username = "lenovo ryzen 7";
+const deviceName = "lenovo Ryzen 7";
 let completedExercises = 2;
-completedExercises++;
-console.log(
-  `coding on my ${username} and i already completed ${completedExercises} exercises`,
-);
+
+function logStudyProgress(device, exercises) {
+  const updatedCount = exercises + 1;
+  console.log(
+    `coding on my ${device} and i have already completed ${updatedCount} exercises.`
+  );
+  return updateCount;
+}
+completedExercises = logStudyProgress(deviceName, completedExercises);
