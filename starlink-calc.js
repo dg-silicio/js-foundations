@@ -1,18 +1,25 @@
-function calculateStarlinkCost(months, hasHardwareDiscount) {
-  const monthlyPlanPrice = 236;
-  const baseAntennaPrice = hasHardwareDiscount ? 1200 * 0.5 : 1200;
-  const totalCost = baseAntennaPrice + monthlyPlanPrice * months;
-  console.log(
-    `base antenna: $${baseAntennaPrice} | plan: $${monthlyPlanPrice} (${months}m) | total: $${totalCost}`,
-  );
+const MONTHLY_PLAN_PRICE = 236;
+const STANDARD_ANTENNA_PRICE = 1200;
+const DISCOUNT_RATE = 0.5;
+const BUDGET_LIMIT = 3500;
+
+function calculateStarlinkCost(months, hasHardawareDiscount = false) {
+  const baseAntennaPrice = hasHardawareDiscount
+    ? STANDARD_ANTENNA_PRICE * DISCOUNT_RATE
+    : STANDARD_ANTENNA_PRICE;
+
+  const totalcost = baseAntennaPrice + MONTHLY_PLAN_PRICE * months;
 
   const budgetStatus =
-    totalCost > 3500
-      ? "high budget alert: cosnider a shorter plan."
+    totalcost > BUDGET_LIMIT
+      ? "high budget alert: consider a shorter plan."
       : "budget approved!";
 
+  console.log(
+    `base antenna: ${baseAntennaPrice} | plan: $${MONTHLY_PLAN_PRICE} (${months}m) || total: $$(totalcost)`,
+  );
   console.log(budgetStatus);
 }
 
-calculateStarlinkcost(12, true);
-calculateStarlinkcost(6, false);
+calculateStarlinkCost(6);
+calculateStarlinkCost(12,true);
