@@ -1,12 +1,11 @@
-const username = "dg-silicio";
-let currentstreak = 74;
-const targetdays = 100;
+function checkStreak(userName, currentStrake, targetDays = 100) {
+  const daysleft = targetDays - currentStrake;
+  const status =
+    daysleft > 0
+      ? `days left to ${targetDays}-day goal: ${daysleft}`
+      : `goal reached current streak: ${currentStrake} days`;
 
-const daysleft = targetdays - currentstreak;
-console.log(`user:{username}`);
-
-if (daysleft > 0) {
-  console.log(`days left to ${targetdays}-day goal: ${daysleft}`);
-} else {
-  console.log(`goal reached! current streak: ${currentstreak} days`);
+  console.log(`user: ${userName}\n${status}`);
 }
+
+checkStreak("dg-silicio", 74);
